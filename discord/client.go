@@ -69,6 +69,9 @@ func (client *Client) handleMessageCreate(
 	if message.Author.Bot {
 		return
 	}
+	if message.ChannelID != client.Config.Channel {
+		return
+	}
 
 	fmt.Printf("[Discord] %s: %s\n", message.Author.Username, message.Content)
 	cmd := fmt.Sprintf(
