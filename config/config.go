@@ -36,6 +36,7 @@ type Config struct {
 	ProfanityFilter           bool     `json:"profanityFilter"`
 	Debug                     bool     `json:"Debug"`
 	IsDev                     bool     `json:"isDev"`
+	slog                      bool     `json:"slog"`
 }
 
 func Default() Config {
@@ -69,6 +70,7 @@ func Default() Config {
 		ProfanityFilter:           true,
 		Debug:                     false,
 		IsDev:                     false,
+		slog:                      false,
 	}
 }
 

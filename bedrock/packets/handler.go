@@ -6,6 +6,7 @@ import (
 	"thirdeyego/config"
 	"thirdeyego/discord"
 
+	"github.com/jwalton/gchalk"
 	"github.com/sandertv/gophertunnel/minecraft"
 	"github.com/sandertv/gophertunnel/minecraft/protocol/packet"
 )
@@ -28,16 +29,22 @@ func StartPacketLoop(
 	conn *minecraft.Conn,
 	cfg config.Config,
 	discordClient *discord.Client,
-) {
-	fmt.Println("Starting packet handler...")
+) error {
+	fmt.Println(gchalk.Cyan("Starting packet handler..."))
 
 	handler := NewHandler(cfg, discordClient)
 
 	for {
 		pk, err := conn.ReadPacket()
 		if err != nil {
-			fmt.Printf("Connection closed: %v\n", err)
-			return
+			fmt.Printf(gchalk.Red("Connection closed: %v\n"), err)
+			return fmt.Errorf("bedrock connection closed: %w", err)
+		}
+
+		// Detect server disconnect packets.
+		if _, ok := pk.(*packet.Disconnect); ok {
+			fmt.Println(gchalk.Red("[BEDROCK] Server sent disconnect packet"))
+			return fmt.Errorf("server disconnected the client")
 		}
 
 		handler.HandlePacket(pk)
@@ -70,10 +77,26 @@ func (h *Handler) debugPacket(pk any) {
 	}
 
 	if p, ok := pk.(*packet.Text); ok {
-		fmt.Printf("[Packet] %s\n", packetName)
-		fmt.Printf("  Type: %d\n", p.TextType)
-		fmt.Printf("  Source: %s\n", p.SourceName)
-		fmt.Printf("  Message: %s\n", p.Message)
-		fmt.Printf("  Parameters: %v\n", p.Parameters)
+		fmt.Println(gchalk.WithCyan().Bold("[Packet] Chat Message"))
+
+		fmt.Printf("  %s %d\n",
+			gchalk.Cyan("Type:"),
+			p.TextType,
+		)
+
+		fmt.Printf("  %s %s\n",
+			gchalk.Cyan("Source:"),
+			p.SourceName,
+		)
+
+		fmt.Printf("  %s %s\n",
+			gchalk.Cyan("Message:"),
+			p.Message,
+		)
+
+		fmt.Printf("  %s %v\n",
+			gchalk.Cyan("Parameters:"),
+			p.Parameters,
+		)
 	}
 }

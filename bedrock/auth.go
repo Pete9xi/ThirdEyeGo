@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"thirdeyego/bedrock/utils"
 
 	"github.com/sandertv/gophertunnel/minecraft/auth"
 	"golang.org/x/oauth2"
@@ -21,7 +22,7 @@ func getTokenSource() (oauth2.TokenSource, error) {
 			return nil, fmt.Errorf("decode token: %w", err)
 		}
 
-		fmt.Println("Loaded saved authentication token.")
+		utils.Success("Loaded saved authentication token.")
 
 		return auth.RefreshTokenSource(&token), nil
 	}
@@ -30,8 +31,8 @@ func getTokenSource() (oauth2.TokenSource, error) {
 		return nil, fmt.Errorf("read token file: %w", err)
 	}
 
-	fmt.Println("No saved authentication found.")
-	fmt.Println("Starting Microsoft authentication...")
+	utils.Info("No saved authentication found.")
+	utils.Info("Starting Microsoft authentication...")
 
 	tokenPtr, err := auth.RequestLiveToken()
 	if err != nil {
@@ -49,7 +50,7 @@ func getTokenSource() (oauth2.TokenSource, error) {
 		return nil, fmt.Errorf("save token: %w", err)
 	}
 
-	fmt.Println("Authentication token saved to", tokenFile)
+	utils.Success("Authentication token saved to " + tokenFile)
 
 	return auth.RefreshTokenSource(&token), nil
 }

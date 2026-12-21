@@ -1,29 +1,28 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package main
 
 import (
-	"fmt"
 	"thirdeyego/bedrock"
+	"thirdeyego/bedrock/utils"
 	"thirdeyego/config"
 )
 
 func main() {
-	fmt.Println("=== ThirdEyeGo starting ===")
+	utils.Info("=== ThirdEyeGo starting ===")
+
 	cfg, err := config.Load("config.json")
 	if err != nil {
-		fmt.Println("Config error:", err)
+		utils.Errorf("Config error: %v", err)
 		return
 	}
 
-	fmt.Println("Config loaded!")
+	utils.Success("Configuration loaded successfully!")
 
-	token := cfg.Token
-
-	if token == "" {
-		fmt.Println("DISCORD_TOKEN is not set")
+	if cfg.Token == "" {
+		utils.Error("DISCORD_TOKEN is not set")
 		return
 	}
 
-	if err := bedrock.StartBot(cfg); err != nil {
-		fmt.Printf("Bot stopped: %v\n", err)
-	}
+	// This runs the bot and automatically reconnects when disconnected.
+	bedrock.ReconnectBedrock(cfg)
 }
