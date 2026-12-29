@@ -37,6 +37,7 @@ type Config struct {
 	Debug                     bool     `json:"Debug"`
 	IsDev                     bool     `json:"isDev"`
 	slog                      bool     `json:"slog"`
+	AntiCheatCommandPrefix    string   `json:"antiCheatCommandPrefix"`
 }
 
 func Default() Config {
@@ -71,6 +72,7 @@ func Default() Config {
 		Debug:                     false,
 		IsDev:                     false,
 		slog:                      false,
+		AntiCheatCommandPrefix:    ";",
 	}
 }
 
