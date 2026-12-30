@@ -6,6 +6,7 @@ require (
 	github.com/bwmarrin/discordgo v0.29.0
 	github.com/df-mc/go-nethernet v1.0.27-0.20261104184408-4c06b550759d
 	github.com/google/uuid v1.6.0
+	github.com/jwalton/gchalk v1.3.0
 	github.com/sandertv/gophertunnel v1.64.0
 	golang.org/x/oauth2 v0.36.0
 )
@@ -19,10 +20,8 @@ require (
 	github.com/go-gl/mathgl v1.1.0 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
 	github.com/gorilla/websocket v1.4.2 // indirect
-	github.com/jwalton/gchalk v1.3.0 // indirect
 	github.com/jwalton/go-supportscolor v1.1.0 // indirect
 	github.com/klauspost/compress v1.18.1 // indirect
-	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/pion/datachannel v1.6.3 // indirect
 	github.com/pion/dtls/v3 v3.1.15 // indirect
 	github.com/pion/ice/v4 v4.4.8 // indirect
