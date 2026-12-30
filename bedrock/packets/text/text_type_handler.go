@@ -23,7 +23,8 @@ func (h *Handler) HandleText(p *packet.Text) {
 	switch p.TextType {
 
 	case packet.TextTypeChat:
-		// h.handleChat(p)
+		//For voice updates only.
+		h.handleChat(p)
 
 	case packet.TextTypeWhisper:
 		// h.handleWhisper(p)

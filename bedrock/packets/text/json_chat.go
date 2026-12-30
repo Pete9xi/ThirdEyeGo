@@ -28,10 +28,40 @@ type RawTextMessage struct {
 	} `json:"rawtext"`
 }
 
+// handleVoiceCommandFromObject extracts the Minecraft player and command
+// from rank-formatted anti-cheat chat messages.
+func (h *Handler) handleVoiceCommandFromObject(message string) bool {
+	nameStart := strings.Index(message, "§7")
+	if nameStart == -1 {
+		return false
+	}
+
+	message = message[nameStart+len("§7"):]
+
+	nameEnd := strings.Index(message, "§r")
+	if nameEnd == -1 {
+		return false
+	}
+
+	requester := strings.TrimSpace(message[:nameEnd])
+	requester = strings.TrimSuffix(requester, ":")
+
+	// Extract the command after the formatting reset.
+	command := strings.TrimSpace(message[nameEnd+len("§r"):])
+
+	if requester == "" || command == "" {
+		return false
+	}
+
+	if !strings.HasPrefix(command, h.cfg.VoiceChannelCommandPrefix) {
+		return false
+	}
+
+	h.discord.HandleMinecraftChat(requester, command)
+	return true
+}
+
 // handleObject handles Minecraft TextTypeObject packets.
-//
-// Object packets contain a JSON message in p.Message. The JSON is parsed,
-// converted into normal text, filtered, corrected, and then sent to Discord.
 func (h *Handler) handleObject(p *packet.Text) {
 	var obj RawTextMessage
 
@@ -57,6 +87,11 @@ func (h *Handler) handleObject(p *packet.Text) {
 
 	// Ignore empty messages.
 	if message == "" {
+		return
+	}
+
+	// Process voice commands before forwarding messages to Discord.
+	if h.handleVoiceCommandFromObject(message) {
 		return
 	}
 

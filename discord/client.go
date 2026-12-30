@@ -26,6 +26,12 @@ func Start(
 	if err != nil {
 		return nil, err
 	}
+	// Enable Discord gateway intents
+	session.Identify.Intents =
+		discordgo.IntentsGuilds |
+			discordgo.IntentsGuildVoiceStates |
+			discordgo.IntentsGuildMessages |
+			discordgo.IntentMessageContent
 
 	client := &Client{
 		Session:  session,
@@ -40,6 +46,7 @@ func Start(
 
 	session.AddHandler(client.handleMessageCreate)
 	session.AddHandler(client.handleInteractionCreate)
+	session.AddHandler(client.handleVoiceStateUpdate)
 
 	if err := session.Open(); err != nil {
 		return nil, err
