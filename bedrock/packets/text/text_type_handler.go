@@ -32,6 +32,7 @@ func (h *Handler) HandleText(p *packet.Text) {
 	case packet.TextTypeObject:
 		h.handleObject(p)
 		h.handleAntiCheatPacket(p)
+		h.handleSystemCommand(p)
 
 	case packet.TextTypeTranslation:
 		h.handlePlayerJoinLeave(p)
